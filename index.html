@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="sage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Diriku — Personal Life Sanctuary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* CSS Variables for Dynamic Themes */
+        :root, [data-theme="sage"] {
+            --bg-main: #F6F8F6;
+            --bg-card: rgba(255, 255, 255, 0.88);
+            --bg-subtle: #EDF2EE;
+            --bg-input: #F4F7F5;
+            --border-color: #DCE5DF;
+            --text-primary: #1F2D27;
+            --text-secondary: #53665E;
+            --accent-primary: #4A7C66;
+            --accent-hover: #3B6452;
+            --accent-soft: #E1EDE7;
+            --accent-secondary: #D97757;
+            --shadow-glow: rgba(74, 124, 102, 0.08);
+        }
+
+        [data-theme="sunset"] {
+            --bg-main: #FDF8F5;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-subtle: #F9EDE6;
+            --bg-input: #FCF4F0;
+            --border-color: #F0DCD1;
+            --text-primary: #33221D;
+            --text-secondary: #755850;
+            --accent-primary: #D96B43;
+            --accent-hover: #BE5630;
+            --accent-soft: #FBE9E1;
+            --accent-secondary: #E09F3E;
+            --shadow-glow: rgba(217, 107, 67, 0.09);
+        }
+
+        [data-theme="midnight"] {
+            --bg-main: #0F1419;
+            --bg-card: rgba(26, 33, 43, 0.88);
+            --bg-subtle: #222B38;
+            --bg-input: #171E27;
+            --border-color: #2E3A4B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --accent-primary: #38BDF8;
+            --accent-hover: #0EA5E9;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --accent-secondary: #F472B6;
+            --shadow-glow: rgba(56, 189, 248, 0.12);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .font-serif-editorial {
+            font-family: 'Lora', serif;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px var(--shadow-glow);
+            transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+        }
+
+        .subtle-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+        }
+
+        .theme-input {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            transition: all 0.2s ease;
+        }
+
+        [data-theme="midnight"] .btn-primary {
+            color: #09111A;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .text-accent {
+            color: var(--accent-primary);
+        }
+
+        .bg-accent-soft {
+            background-color: var(--accent-soft);
+        }
+
+        .text-muted {
+            color: var(--text-secondary);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 9999px;
+        }
+
+        /* Animations */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-tab {
+            animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseSpin {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .spinning-card {
+            animation: pulseSpin 0.25s infinite;
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shakeError 0.35s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-20 selection:opacity-90">
+
+    <!-- =====================================================================
+         LOGIN / LOCK SCREEN OVERLAY
+         ===================================================================== -->
+    <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--bg-main)] transition-opacity duration-500">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full opacity-25 blur-3xl" style="background: var(--accent-primary);"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full opacity-20 blur-3xl" style="background: var(--accent-secondary);"></div>
+        </div>
+
+        <div id="login-card" class="glass-card rounded-3xl p-7 sm:p-9 max-w-md w-full relative z-10 shadow-2xl animate-tab">
+            <!-- Theme quick toggle on lock screen -->
+            <div class="flex justify-end mb-2">
+                <div class="subtle-box rounded-full p-1 flex items-center gap-1" title="Pilih Suasana Warna">
+                    <button type="button" onclick="setTheme('sage')" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] hover:scale-110 transition-transform" style="background:#4A7C66; color:white;">🌿</button>
+                    <button type="button" onclick="setTheme('sunset')" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] hover:scale-110 transition-transform" style="background:#D96B43; color:white;">🍑</button>
+                    <button type="button" onclick="setTheme('midnight')" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] hover:scale-110 transition-transform" style="background:#1E293B; color:#38BDF8;">🌙</button>
+                </div>
+            </div>
+
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center mx-auto mb-4 shadow-md">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-accent-soft text-accent text-[11px] font-bold tracking-wide uppercase mb-2">
+                    Private Sanctuary
+                </span>
+                <h1 class="font-serif-editorial text-2xl sm:text-3xl font-bold">Ruang Diriku</h1>
+                <p class="text-[11px] font-mono text-accent mt-1">shaneyblueb's • personal space</p>
+                <p class="text-xs sm:text-sm text-muted mt-1">Masukkan username & sandi pribadimu untuk membuka ruang ini.</p>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="login-username" class="block text-xs font-semibold text-muted mb-1.5">Username</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-muted pointer-events-none">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </span>
+                        <input type="text" id="login-username" autocomplete="off" required placeholder="Masukkan username..." class="w-full pl-10 pr-4 py-3 rounded-xl theme-input text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-xs font-semibold text-muted mb-1.5">Kata Sandi</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-muted pointer-events-none">
+                            <i data-lucide="key-round" class="w-4 h-4"></i>
+                        </span>
+                        <input type="password" id="login-password" required placeholder="Masukkan kata sandi..." class="w-full pl-10 pr-11 py-3 rounded-xl theme-input text-sm">
+                        <button type="button" onclick="togglePasswordVisibility()" id="toggle-pass-btn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted hover:opacity-80" title="Lihat / Sembunyikan Sandi">
+                            <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error Banner -->
+                <div id="login-error-box" class="hidden rounded-xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5 text-xs font-semibold text-red-500 flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                    <span id="login-error-text">Username atau kata sandi salah!</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl btn-primary text-sm font-bold shadow-md flex items-center justify-center gap-2 mt-2">
+                    <i data-lucide="unlock" class="w-4 h-4"></i>
+                    <span>Buka Ruang Pribadiku</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4 sm:px-0"></div>
+
+    <!-- Modal Confirm Dialog (Replaces native confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="glass-card rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-tab">
+            <div class="w-12 h-12 rounded-2xl bg-accent-soft text-accent flex items-center justify-center mb-4">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 id="confirm-title" class="font-serif-editorial text-xl font-bold mb-2">Konfirmasi</h3>
+            <p id="confirm-message" class="text-sm text-muted leading-relaxed mb-6">Apakah kamu yakin?</p>
+            <div class="flex justify-end gap-2.5">
+                <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold subtle-box hover:opacity-80">Batal</button>
+                <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl text-xs font-semibold btn-primary">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div id="app-wrapper" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 hidden">
+
+        <!-- Top Utility Bar: Brand + Theme Switcher + Backup/Restore + Lock -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl btn-primary flex items-center justify-center shadow-sm">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-serif-editorial font-bold text-base sm:text-lg tracking-tight block leading-none">Ruang Diriku</span>
+                    <span class="text-[11px] text-muted font-medium">shaneyblueb's • Personal Life Sanctuary</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Theme Switcher Pills -->
+                <div class="glass-card rounded-full p-1 flex items-center gap-1" title="Pilih Suasana Warna">
+                    <button onclick="setTheme('sage')" id="theme-btn-sage" class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-transform hover:scale-110" style="background:#4A7C66; color:white;" title="Sage Calm">🌿</button>
+                    <button onclick="setTheme('sunset')" id="theme-btn-sunset" class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-transform hover:scale-110" style="background:#D96B43; color:white;" title="Sunset Peach">🍑</button>
+                    <button onclick="setTheme('midnight')" id="theme-btn-midnight" class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-transform hover:scale-110" style="background:#1E293B; color:#38BDF8;" title="Midnight Luxe">🌙</button>
+                </div>
+
+                <!-- Data Backup/Restore Button -->
+                <button onclick="toggleBackupModal()" class="glass-card px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 hover:opacity-85" title="Cadangkan / Pulihkan Data">
+                    <i data-lucide="database" class="w-3.5 h-3.5 text-accent"></i>
+                    <span class="hidden sm:inline">Cadangkan</span>
+                </button>
+
+                <!-- Lock App Button -->
+                <button onclick="lockApplication()" class="glass-card px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 hover:opacity-85 text-red-500" title="Kunci Aplikasi">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Kunci</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="glass-card p-1.5 rounded-2xl mb-6 grid grid-cols-4 gap-1.5 sticky top-3 z-30">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 btn-primary shadow-sm">
+                <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">Beranda</span>
+            </button>
+            <button onclick="switchTab('about')" id="nav-about" class="nav-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-muted hover:opacity-80">
+                <i data-lucide="user-heart" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">About My Self</span>
+            </button>
+            <button onclick="switchTab('goals')" id="nav-goals" class="nav-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-muted hover:opacity-80">
+                <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">ShaneyWish</span>
+            </button>
+            <button onclick="switchTab('joy')" id="nav-joy" class="nav-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-muted hover:opacity-80">
+                <i data-lucide="smile-plus" class="w-4 h-4 shrink-0"></i>
+                <span class="truncate">Bikin Senang</span>
+            </button>
+        </nav>
+
+        <!-- =====================================================================
+             TAB 1: DASHBOARD UTAMA (BERANDA & CHECK-IN HARIAN)
+             ===================================================================== -->
+        <main id="tab-dashboard" class="tab-panel animate-tab space-y-6">
+            
+            <!-- Hero Bento Greeting + Quick Stats -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Greeting Card -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-semibold mb-4">
+                            <span id="greeting-emoji">☀️</span>
+                            <span id="today-date-label">Rabu, 2 Desember 2026</span>
+                        </div>
+                        <h1 class="font-serif-editorial text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
+                            <span id="greeting-salutation">Selamat Pagi</span>, <span id="dash-name" class="text-accent">Aku</span>!
+                        </h1>
+                        <div class="mt-4 p-4 rounded-2xl subtle-box relative group">
+                            <p id="dash-quote" class="font-serif-editorial italic text-sm sm:text-base leading-relaxed">
+                                "Pelan-pelan saja, bertumbuh tidak harus selalu terburu-buru."
+                            </p>
+                            <button onclick="cycleMotivationQuote()" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Ganti Kutipan Penyemangat</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Bento Grid -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                            <i data-lucide="flame" class="w-5 h-5"></i>
+                        </div>
+                        <div class="mt-4">
+                            <div class="text-2xl sm:text-3xl font-extrabold" id="stat-streak">0 Hari</div>
+                            <div class="text-xs text-muted font-medium mt-0.5">Streak Check-in</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <div class="mt-4">
+                            <div class="text-2xl sm:text-3xl font-extrabold" id="stat-goal-pct">0%</div>
+                            <div class="text-xs text-muted font-medium mt-0.5">Progres ShaneyWish</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </div>
+                        <div class="mt-4">
+                            <div class="text-2xl sm:text-3xl font-extrabold" id="stat-joy-count">0</div>
+                            <div class="text-xs text-muted font-medium mt-0.5">Koleksi Bahagia</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
+                            <i data-lucide="jar" class="w-5 h-5"></i>
+                        </div>
+                        <div class="mt-4">
+                            <div class="text-2xl sm:text-3xl font-extrabold" id="stat-gratitude-count">0</div>
+                            <div class="text-xs text-muted font-medium mt-0.5">Catatan Syukur</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Mood & Energy Check-in + Weekly History -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Check-in Form -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="font-serif-editorial text-xl font-bold">Check-in Perasaan Hari Ini</h2>
+                            <p class="text-xs text-muted mt-0.5">Apa yang sedang hatimu rasakan sekarang?</p>
+                        </div>
+                        <span id="checkin-status-badge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-accent-soft text-accent">Belum Check-in</span>
+                    </div>
+
+                    <!-- Mood Selector Buttons -->
+                    <div class="grid grid-cols-5 gap-2 sm:gap-3 mb-4" id="mood-selector-group">
+                        <button type="button" onclick="selectMood('Bahagia', '😊')" data-mood="Bahagia" class="mood-choice subtle-box rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-all hover:scale-105">
+                            <span class="text-2xl sm:text-3xl">😊</span>
+                            <span class="text-[11px] font-semibold">Bahagia</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Tenang', '😌')" data-mood="Tenang" class="mood-choice subtle-box rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-all hover:scale-105">
+                            <span class="text-2xl sm:text-3xl">😌</span>
+                            <span class="text-[11px] font-semibold">Tenang</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Semangat', '🔥')" data-mood="Semangat" class="mood-choice subtle-box rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-all hover:scale-105">
+                            <span class="text-2xl sm:text-3xl">🔥</span>
+                            <span class="text-[11px] font-semibold">Semangat</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Lelah', '😴')" data-mood="Lelah" class="mood-choice subtle-box rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-all hover:scale-105">
+                            <span class="text-2xl sm:text-3xl">😴</span>
+                            <span class="text-[11px] font-semibold">Lelah</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Cemas', '🌧️')" data-mood="Cemas" class="mood-choice subtle-box rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-all hover:scale-105">
+                            <span class="text-2xl sm:text-3xl">🌧️</span>
+                            <span class="text-[11px] font-semibold">Cemas</span>
+                        </button>
+                    </div>
+
+                    <form onsubmit="saveDailyCheckin(event)" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="checkin-note-input" maxlength="120" placeholder="Ceritakan singkat dalam 1 kalimat (opsional)..." class="flex-1 px-4 py-3 rounded-xl theme-input text-sm">
+                        <button type="submit" class="px-5 py-3 rounded-xl btn-primary text-xs sm:text-sm font-semibold shrink-0">
+                            Simpan Perasaan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Weekly Mood History -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif-editorial text-lg font-bold">Jejak Mood 7 Hari Terakhir</h3>
+                        <p class="text-xs text-muted mt-0.5">Setiap perasaan valid dan berharga untuk dikenali.</p>
+                    </div>
+
+                    <div id="weekly-mood-grid" class="grid grid-cols-7 gap-1.5 my-5">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <div id="latest-mood-caption" class="subtle-box rounded-2xl p-3.5 text-xs text-muted italic">
+                        Pilih suasana hatimu hari ini untuk mulai mencatat perjalanan emosimu.
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             TAB 2: ABOUT MY SELF (IDENTITAS, CORE VALUES, KAPSUL WAKTU & BATASAN)
+             ===================================================================== -->
+        <main id="tab-about" class="tab-panel hidden animate-tab space-y-6">
+            
+            <!-- Profile Identity Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[var(--border-color)]">
+                    <div>
+                        <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold">About My Self — Identitas & Nilai Hidup</h2>
+                        <p class="text-xs sm:text-sm text-muted mt-0.5">Ruang mengenal jati diri, prinsip, dan hal yang membentuk dirimu.</p>
+                    </div>
+                    <button onclick="toggleEditProfile()" id="btn-edit-profile" class="px-4 py-2 rounded-xl text-xs font-semibold subtle-box hover:opacity-80 flex items-center gap-2">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5 text-accent"></i>
+                        <span id="btn-edit-profile-label">Edit About My Self</span>
+                    </button>
+                </div>
+
+                <!-- View Profile -->
+                <div id="profile-view" class="space-y-6">
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <!-- Avatar Box -->
+                        <div class="w-full md:w-56 shrink-0 subtle-box rounded-3xl p-6 flex flex-col items-center text-center">
+                            <div id="profile-avatar-display" class="w-24 h-24 rounded-full bg-accent-soft border-2 border-[var(--accent-primary)] flex items-center justify-center text-4xl overflow-hidden shadow-inner mb-3">
+                                🌱
+                            </div>
+                            <h3 id="profile-name-display" class="font-bold text-lg">Aku yang Hebat</h3>
+                            <span id="profile-mbti-display" class="mt-1 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-semibold">
+                                INFP • Pisces
+                            </span>
+                        </div>
+
+                        <!-- Bio & Core Values -->
+                        <div class="flex-1 w-full space-y-5">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Peran & Bio Singkat</span>
+                                <p id="profile-bio-display" class="mt-1 text-sm sm:text-base leading-relaxed">
+                                    Seseorang yang sedang belajar menikmati proses hidup, menghargai hal-hal kecil, dan bertumbuh setiap hari.
+                                </p>
+                            </div>
+
+                            <!-- Core Values Badges -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Nilai Hidup Utama (Core Values)</span>
+                                </div>
+                                <div id="core-values-list" class="flex flex-wrap gap-2 mb-3">
+                                    <!-- Rendered via JS -->
+                                </div>
+                                <form onsubmit="addCoreValue(event)" class="flex gap-2 max-w-sm">
+                                    <input type="text" id="new-value-input" maxlength="25" placeholder="Tambah nilai (misal: Kejujuran)..." class="flex-1 px-3.5 py-2 rounded-xl theme-input text-xs">
+                                    <button type="submit" class="px-3.5 py-2 rounded-xl btn-primary text-xs font-semibold">+ Tambah</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Profile Form -->
+                <form id="profile-form" onsubmit="saveProfileChanges(event)" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-muted mb-1.5">Nama Panggilan</label>
+                            <input type="text" id="edit-name" required class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-muted mb-1.5">MBTI / Zodiak / Julukan</label>
+                            <input type="text" id="edit-mbti" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-muted mb-1.5">Pilih Emoji Avatar</label>
+                            <select id="edit-emoji-avatar" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                                <option value="🌱">🌱 Tunas Baru</option>
+                                <option value="☀️">☀️ Mentari Hangat</option>
+                                <option value="🌙">🌙 Bulan Tenang</option>
+                                <option value="🦋">🦋 Kupu-kupu</option>
+                                <option value="🐱">🐱 Kucing Santai</option>
+                                <option value="☕">☕ Penikmat Kopi</option>
+                                <option value="✨">✨ Bintang</option>
+                                <option value="🌷">🌷 Bunga Tulip</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-muted mb-1.5">Atau Unggah Foto Profil (Lokal)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="file" id="edit-photo-upload" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="w-full text-xs text-muted file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-accent-soft file:text-accent cursor-pointer">
+                                <button type="button" onclick="clearCustomPhoto()" class="px-3 py-2 rounded-xl subtle-box text-xs font-semibold shrink-0" title="Hapus foto & pakai emoji">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-muted mb-1.5">Peran & Bio Singkat</label>
+                        <textarea id="edit-bio" rows="2" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-muted mb-1.5">Motto Hidup Pribadi</label>
+                        <input type="text" id="edit-motto" class="w-full px-4 py-2.5 rounded-xl theme-input text-sm">
+                    </div>
+
+                    <div class="flex justify-end gap-2.5 pt-2">
+                        <button type="button" onclick="toggleEditProfile()" class="px-4 py-2.5 rounded-xl text-xs font-semibold subtle-box">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan Profil</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Favorites & Boundaries (Hal Favorit & Batasan Diri) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Hal Favorit -->
+                <div class="glass-card rounded-3xl p-6">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif-editorial text-lg font-bold">Hal-Hal Favoritku</h3>
+                            <p class="text-xs text-muted">Musik, makanan, tempat, atau suasana yang kamu suka.</p>
+                        </div>
+                    </div>
+                    <form onsubmit="addListItem(event, 'favorites')" class="flex gap-2 mb-4">
+                        <input type="text" id="input-favorites" placeholder="Tambah hal favorit..." class="flex-1 px-3.5 py-2.5 rounded-xl theme-input text-xs sm:text-sm">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-semibold">Tambah</button>
+                    </form>
+                    <ul id="list-favorites" class="space-y-2">
+                        <!-- Rendered via JS -->
+                    </ul>
+                </div>
+
+                <!-- Batasan Diri (Boundaries) -->
+                <div class="glass-card rounded-3xl p-6">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif-editorial text-lg font-bold">Batasan Diri (Boundaries)</h3>
+                            <p class="text-xs text-muted">Hal yang perlu dihindari demi ketenangan mentalmu.</p>
+                        </div>
+                    </div>
+                    <form onsubmit="addListItem(event, 'boundaries')" class="flex gap-2 mb-4">
+                        <input type="text" id="input-boundaries" placeholder="Misal: Tidak cek kerjaan lewat jam 9 malam..." class="flex-1 px-3.5 py-2.5 rounded-xl theme-input text-xs sm:text-sm">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl btn-primary text-xs font-semibold">Tambah</button>
+                    </form>
+                    <ul id="list-boundaries" class="space-y-2">
+                        <!-- Rendered via JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Time Capsule (Kapsul Waktu / Surat untuk Masa Depan) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+                            <i data-lucide="hourglass" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif-editorial text-xl font-bold">Kapsul Waktu Masa Depan</h3>
+                            <p class="text-xs text-muted">Tulis surat untuk dirimu sendiri di masa depan dan tentukan kapan boleh dibuka.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form onsubmit="createTimeCapsule(event)" class="subtle-box rounded-2xl p-4 sm:p-5 mb-6 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-muted mb-1">Judul Surat</label>
+                            <input type="text" id="capsule-title" required placeholder="Misal: Untuk diriku di akhir tahun..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-muted mb-1">Tanggal Buka</label>
+                            <input type="date" id="capsule-date" required class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-muted mb-1">Isi Pesan Rahasia</label>
+                        <textarea id="capsule-message" rows="3" required placeholder="Tulis harapan, doa, atau pengingat hangat untuk dirimu nanti..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-sm"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl btn-primary text-xs sm:text-sm font-semibold flex items-center gap-2">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                            <span>Segel Kapsul Waktu</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="capsules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             TAB 3: SHANEYWISH (WISHLIST TRACKER + MILESTONES + VISION BOARD)
+             ===================================================================== -->
+        <main id="tab-goals" class="tab-panel hidden animate-tab space-y-6">
+            
+            <!-- Header & Add Wish Form -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold">ShaneyWish & Milestone</h2>
+                        <p class="text-xs sm:text-sm text-muted mt-0.5">Pecah setiap wish besarmu menjadi langkah-langkah kecil yang terukur.</p>
+                    </div>
+                    <div class="subtle-box px-4 py-2.5 rounded-2xl flex items-center gap-3">
+                        <div class="text-right">
+                            <div class="text-lg font-extrabold text-accent" id="goals-overall-pct">0%</div>
+                            <div class="text-[10px] text-muted uppercase font-bold">Progres ShaneyWish</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Wish Form -->
+                <form onsubmit="addGoal(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 pb-5 border-b border-[var(--border-color)]">
+                    <div class="sm:col-span-5">
+                        <input type="text" id="goal-title" required placeholder="Judul ShaneyWish baru..." class="w-full px-4 py-3 rounded-xl theme-input text-sm">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <select id="goal-category" class="w-full px-3 py-3 rounded-xl theme-input text-sm">
+                            <option value="Karier & Belajar">📚 Karier & Belajar</option>
+                            <option value="Pribadi & Hobi">🎨 Pribadi & Hobi</option>
+                            <option value="Finansial & Wishlist">✨ Finansial & Wishlist</option>
+                            <option value="Kesehatan & Wellness">🌿 Kesehatan & Wellness</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <select id="goal-priority" class="w-full px-3 py-3 rounded-xl theme-input text-sm">
+                            <option value="Tinggi">🔥 Prioritas Tinggi</option>
+                            <option value="Sedang" selected>⭐ Prioritas Sedang</option>
+                            <option value="Santai">🍃 Santai</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <input type="date" id="goal-deadline" title="Target Tanggal" class="w-full px-3 py-3 rounded-xl theme-input text-xs">
+                    </div>
+                    <div class="sm:col-span-12 flex justify-end">
+                        <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl btn-primary text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Tambah ShaneyWish</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4">
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                        <button onclick="setGoalStatusFilter('Semua')" class="goal-status-btn px-3.5 py-1.5 rounded-full text-xs font-semibold btn-primary">Semua</button>
+                        <button onclick="setGoalStatusFilter('Berjalan')" class="goal-status-btn px-3.5 py-1.5 rounded-full text-xs font-semibold subtle-box text-muted">Sedang Berjalan</button>
+                        <button onclick="setGoalStatusFilter('Tercapai')" class="goal-status-btn px-3.5 py-1.5 rounded-full text-xs font-semibold subtle-box text-muted">Tercapai</button>
+                    </div>
+                    <select id="goal-cat-filter" onchange="renderGoals()" class="px-3.5 py-1.5 rounded-xl theme-input text-xs font-semibold">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="Karier & Belajar">📚 Karier & Belajar</option>
+                        <option value="Pribadi & Hobi">🎨 Pribadi & Hobi</option>
+                        <option value="Finansial & Wishlist">✨ Finansial & Wishlist</option>
+                        <option value="Kesehatan & Wellness">🌿 Kesehatan & Wellness</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Goals Cards List -->
+            <div id="goals-container" class="space-y-4">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Visual Vision Board -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="font-serif-editorial text-xl font-bold">ShaneyWish Vision Board</h3>
+                        <p class="text-xs text-muted mt-0.5">Kumpulkan gambaran wish yang ingin kamu wujudkan menjadi nyata.</p>
+                    </div>
+                </div>
+
+                <!-- Add Vision Form -->
+                <form onsubmit="addVisionItem(event)" class="subtle-box rounded-2xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div class="sm:col-span-4">
+                        <label class="block text-[11px] font-bold text-muted mb-1">Judul Wish</label>
+                        <input type="text" id="vision-title" required placeholder="Misal: Ruang kerja estetik & nyaman" class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs sm:text-sm">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label class="block text-[11px] font-bold text-muted mb-1">URL Gambar (Opsional)</label>
+                        <input type="url" id="vision-url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs sm:text-sm">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[11px] font-bold text-muted mb-1">Atau Pilih File</label>
+                        <input type="file" id="vision-file" accept="image/*" class="w-full text-[11px] text-muted file:py-2 file:px-2.5 file:rounded-xl file:border-0 file:bg-accent-soft file:text-accent file:font-semibold cursor-pointer">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl btn-primary text-xs font-semibold">
+                            + Pasang
+                        </button>
+                    </div>
+                </form>
+
+                <div id="vision-board-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             TAB 4: BIKIN SENANG (MOOD BOOSTER ROULETTE & GRATITUDE JAR)
+             ===================================================================== -->
+        <main id="tab-joy" class="tab-panel hidden animate-tab space-y-6">
+            
+            <!-- Spin / Acak Mood Booster Hero -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Mood Booster Roulette</span>
+                        </span>
+                        <h2 class="font-serif-editorial text-2xl font-bold">Butuh Hal yang Bikin Tersenyum?</h2>
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                            Putar mesin acak kebahagiaan di samping untuk mengambil satu aktivitas pembangkit semangat dari koleksimu sendiri!
+                        </p>
+                    </div>
+
+                    <button onclick="spinMoodBooster()" id="spin-btn" class="px-6 py-4 rounded-2xl btn-primary text-sm font-bold shadow-md flex items-center justify-center gap-2.5 shrink-0">
+                        <i data-lucide="dices" class="w-5 h-5"></i>
+                        <span>Putar Mood Booster</span>
+                    </button>
+                </div>
+
+                <!-- Roulette Result Card -->
+                <div id="roulette-box" class="hidden mt-6 subtle-box rounded-2xl p-5 flex items-center justify-between gap-4 border-2 border-[var(--accent-primary)]">
+                    <div class="flex items-center gap-4">
+                        <div id="roulette-emoji" class="w-14 h-14 rounded-2xl bg-accent-soft flex items-center justify-center text-3xl shrink-0">☕</div>
+                        <div>
+                            <span id="roulette-cat" class="text-[11px] font-bold uppercase tracking-wider text-accent">Kategori</span>
+                            <h4 id="roulette-title" class="font-bold text-base sm:text-lg mt-0.5">Minum kopi susu favorit</h4>
+                        </div>
+                    </div>
+                    <button onclick="document.getElementById('roulette-box').classList.add('hidden')" class="p-2 text-muted hover:opacity-75">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two Column Layout: Mood Booster Collection & Gratitude Jar -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left: Mood Booster Collection (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+                    <h3 class="font-serif-editorial text-xl font-bold mb-1">Koleksi Hal yang Bikin Bahagia</h3>
+                    <p class="text-xs text-muted mb-4">Simpan daftar hal sederhana maupun *self-reward* kesukaanmu.</p>
+
+                    <form onsubmit="addJoyItem(event)" class="grid grid-cols-12 gap-2 mb-4">
+                        <div class="col-span-3 sm:col-span-2">
+                            <select id="joy-emoji" class="w-full px-2 py-2.5 rounded-xl theme-input text-base text-center">
+                                <option value="☕">☕</option>
+                                <option value="🎧">🎧</option>
+                                <option value="🍰">🍰</option>
+                                <option value="🌿">🌿</option>
+                                <option value="🎬">🎬</option>
+                                <option value="💬">💬</option>
+                                <option value="📖">📖</option>
+                                <option value="🌧️">🌧️</option>
+                                <option value="🛏️">🛏️</option>
+                                <option value="🐱">🐱</option>
+                            </select>
+                        </div>
+                        <div class="col-span-9 sm:col-span-5">
+                            <input type="text" id="joy-title" required placeholder="Hal yang bikin senang..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs sm:text-sm">
+                        </div>
+                        <div class="col-span-8 sm:col-span-3">
+                            <select id="joy-cat" class="w-full px-3 py-2.5 rounded-xl theme-input text-xs">
+                                <option value="Gratis/Simpel">Gratis/Simpel</option>
+                                <option value="Self-Reward">Self-Reward</option>
+                                <option value="Sosial">Sosial</option>
+                                <option value="Alam/Santai">Alam/Santai</option>
+                            </select>
+                        </div>
+                        <div class="col-span-4 sm:col-span-2">
+                            <button type="submit" class="w-full h-full py-2.5 rounded-xl btn-primary text-xs font-semibold">Tambah</button>
+                        </div>
+                    </form>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-3 mb-3 border-b border-[var(--border-color)]">
+                        <button onclick="setJoyFilter('Semua')" class="joy-cat-btn px-3 py-1 rounded-full text-xs font-semibold btn-primary whitespace-nowrap">Semua</button>
+                        <button onclick="setJoyFilter('Gratis/Simpel')" class="joy-cat-btn px-3 py-1 rounded-full text-xs font-semibold subtle-box text-muted whitespace-nowrap">Gratis/Simpel</button>
+                        <button onclick="setJoyFilter('Self-Reward')" class="joy-cat-btn px-3 py-1 rounded-full text-xs font-semibold subtle-box text-muted whitespace-nowrap">Self-Reward</button>
+                        <button onclick="setJoyFilter('Sosial')" class="joy-cat-btn px-3 py-1 rounded-full text-xs font-semibold subtle-box text-muted whitespace-nowrap">Sosial</button>
+                        <button onclick="setJoyFilter('Alam/Santai')" class="joy-cat-btn px-3 py-1 rounded-full text-xs font-semibold subtle-box text-muted whitespace-nowrap">Alam/Santai</button>
+                    </div>
+
+                    <div id="joys-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Gratitude Jar / Toples Syukur (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col">
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="text-2xl">🫙</span>
+                        <h3 class="font-serif-editorial text-xl font-bold">Toples Syukur</h3>
+                    </div>
+                    <p class="text-xs text-muted mb-4">Catat satu hal kecil yang kamu syukuri hari ini.</p>
+
+                    <form onsubmit="addGratitude(event)" class="space-y-2.5 mb-5">
+                        <textarea id="gratitude-input" rows="2" required placeholder="Hari ini aku bersyukur karena..." class="w-full px-3.5 py-2.5 rounded-xl theme-input text-xs sm:text-sm"></textarea>
+                        <button type="submit" class="w-full py-2.5 rounded-xl btn-primary text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                            <span>Masukkan ke Toples Syukur</span>
+                        </button>
+                    </form>
+
+                    <div id="gratitude-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1 flex-1">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         BACKUP & RESTORE MODAL
+         ===================================================================== -->
+    <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl animate-tab">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+                        <i data-lucide="hard-drive-download" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif-editorial text-lg font-bold">Cadangkan & Pulihkan Data</h3>
+                        <p class="text-xs text-muted">Simpan seluruh data pribadimu dalam file JSON.</p>
+                    </div>
+                </div>
+                <button onclick="toggleBackupModal()" class="p-2 text-muted hover:opacity-75">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-xs sm:text-sm">
+                <div class="subtle-box rounded-2xl p-4">
+                    <h4 class="font-bold mb-1">1. Unduh Cadangan (Export JSON)</h4>
+                    <p class="text-xs text-muted mb-3">Simpan salinan profil, target, kapsul waktu, foto, dan jurnal syukurmu ke perangkat.</p>
+                    <button onclick="exportDataJSON()" class="w-full py-2.5 rounded-xl btn-primary text-xs font-semibold flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Unduh File Cadangan (.json)</span>
+                    </button>
+                </div>
+
+                <div class="subtle-box rounded-2xl p-4">
+                    <h4 class="font-bold mb-1">2. Pulihkan Data (Import JSON)</h4>
+                    <p class="text-xs text-muted mb-3">Unggah file cadangan sebelumnya untuk memulihkan datamu.</p>
+                    <input type="file" id="import-json-file" accept=".json" onchange="importDataJSON(event)" class="w-full text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-accent-soft file:text-accent cursor-pointer">
+                </div>
+
+                <div class="pt-2 border-t border-[var(--border-color)] flex justify-between items-center">
+                    <span class="text-[11px] text-muted">Ingin mulai dari awal?</span>
+                    <button onclick="requestResetAllData()" class="text-xs font-semibold text-red-500 hover:underline">Reset ke Data Awal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'ruang_diriku_sanctuary_v2';
+        const AUTH_SESSION_KEY = 'ruang_diriku_auth_unlocked';
+        const VALID_USERNAME = "shaneyblueb's";
+        const VALID_PASSWORD = "21092011";
+
+        const MOTIVATION_QUOTES = [
+            "Kamu tidak perlu menjadi sempurna untuk layak dicintai dan diapresiasi.",
+            "Langkah kecil yang konsisten hari ini akan menjadi lompatan besar di masa depan.",
+            "Istirahat bukan berarti menyerah; tubuh dan pikiranmu juga butuh diisi ulang.",
+            "Fokus pada hal yang bisa kamu kendalikan, dan lepaskan yang di luar kuasamu.",
+            "Setiap hari adalah kesempatan baru untuk bersikap lebih lembut pada diri sendiri."
+        ];
+
+        function getTodayDateStr() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function getOffsetDateStr(daysOffset) {
+            const d = new Date();
+            d.setDate(d.getDate() + daysOffset);
+            return d.toISOString().split('T')[0];
+        }
+
+        const DEFAULT_STATE = {
+            theme: 'sage',
+            quoteIndex: 0,
+            profile: {
+                name: 'Aku',
+                mbti: 'INFP • Pemimpi Hangat',
+                emojiAvatar: '🌱',
+                customPhoto: '',
+                bio: 'Seseorang yang sedang belajar menikmati perjalanan hidup, menghargai proses kecil, dan menjaga ketenangan diri.',
+                motto: 'Pelan-pelan saja, bertumbuh tidak harus selalu terburu-buru.',
+                coreValues: ['Ketenangan Batin', 'Kejujuran', 'Terus Belajar', 'Rasa Syukur'],
+                favorites: [
+                    'Es kopi susu gula aren di pagi hari',
+                    'Musik akustik & lo-fi saat hujan turun',
+                    'Buku fiksi hangat & catatan jurnal'
+                ],
+                boundaries: [
+                    'Tidak membalas pesan pekerjaan lewat pukul 21.00',
+                    'Mengurangi membandingkan pencapaian diri dengan media sosial',
+                    'Berani berkata tidak saat energi sedang habis'
+                ]
+            },
+            moodLogs: [
+                { date: getOffsetDateStr(-3), mood: 'Tenang', emoji: '😌', note: 'Hari berjalan cukup damai dan produktif.' },
+                { date: getOffsetDateStr(-2), mood: 'Semangat', emoji: '🔥', note: 'Berhasil menyelesaikan tugas lebih awal!' },
+                { date: getOffsetDateStr(-1), mood: 'Bahagia', emoji: '😊', note: 'Ngobrol santai sore hari bikin pikiran segar.' }
+            ],
+            capsules: [
+                {
+                    id: 'cap_1',
+                    title: 'Surat untuk Diriku 6 Bulan Lagi',
+                    unlockDate: getOffsetDateStr(180),
+                    message: 'Hai diriku di masa depan! Semoga saat kamu membaca ini, hal-hal yang dulu kamu khawatirkan sudah menemukan jalan keluarnya. Terima kasih sudah bertahan sejauh ini!',
+                    forceOpened: false
+                }
+            ],
+            goals: [
+                {
+                    id: 'goal_1',
+                    title: 'Membangun Kebiasaan Hidup Sehat & Teratur',
+                    category: 'Kesehatan & Wellness',
+                    priority: 'Tinggi',
+                    deadline: getOffsetDateStr(60),
+                    milestones: [
+                        { id: 'm_1', text: 'Minum air putih minimal 2 liter sehari', done: true },
+                        { id: 'm_2', text: 'Jalan santai atau olahraga ringan 3x seminggu', done: true },
+                        { id: 'm_3', text: 'Tidur sebelum pukul 23.00 selama 2 minggu', done: false }
+                    ]
+                },
+                {
+                    id: 'goal_2',
+                    title: 'Menyiapkan Dana Darurat & Wishlist Liburan Tenang',
+                    category: 'Finansial & Wishlist',
+                    priority: 'Sedang',
+                    deadline: getOffsetDateStr(120),
+                    milestones: [
+                        { id: 'm_4', text: 'Catat pengeluaran harian selama sebulan', done: true },
+                        { id: 'm_5', text: 'Sisihkan 20% pemasukan di awal bulan', done: false }
+                    ]
+                }
+            ],
+            visionBoard: [
+                {
+                    id: 'vis_1',
+                    title: 'Sudut Baca & Kerja yang Tenang',
+                    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 'vis_2',
+                    title: 'Liburan Menikmati Alam Pegunungan',
+                    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80'
+                }
+            ],
+            joys: [
+                { id: 'joy_1', emoji: '☕', title: 'Menyeduh kopi atau teh hangat tanpa terburu-buru', category: 'Gratis/Simpel' },
+                { id: 'joy_2', emoji: '🍰', title: 'Membeli kue atau makanan favorit sebagai apresiasi diri', category: 'Self-Reward' },
+                { id: 'joy_3', emoji: '🌿', title: 'Jalan sore melihat langit senja dan pepohonan', category: 'Alam/Santai' },
+                { id: 'joy_4', emoji: '💬', title: 'Bertukar cerita ringan dengan teman terdekat', category: 'Sosial' }
+            ],
+            gratitudes: [
+                { id: 'grat_1', date: getTodayDateStr(), text: 'Bersyukur hari ini masih diberi kesehatan dan waktu luang untuk merawat diri sendiri.' },
+                { id: 'grat_2', date: getOffsetDateStr(-1), text: 'Bersyukur menikmati makan siang yang enak dan cuaca yang teduh.' }
+            ]
+        };
+
+        let state = loadState();
+        let selectedMoodTemp = null;
+        let goalStatusFilter = 'Semua';
+        let joyCategoryFilter = 'Semua';
+
+        // --- AUTHENTICATION & LOCK SCREEN ---
+        function checkAuthStatus() {
+            const isUnlocked = sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+            const lockScreen = document.getElementById('lock-screen');
+            const appWrapper = document.getElementById('app-wrapper');
+
+            if (isUnlocked) {
+                lockScreen.classList.add('hidden');
+                appWrapper.classList.remove('hidden');
+            } else {
+                lockScreen.classList.remove('hidden');
+                appWrapper.classList.add('hidden');
+            }
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('login-username').value.trim();
+            const passwordInput = document.getElementById('login-password').value;
+            const errorBox = document.getElementById('login-error-box');
+            const errorText = document.getElementById('login-error-text');
+            const loginCard = document.getElementById('login-card');
+
+            if (usernameInput === VALID_USERNAME && passwordInput === VALID_PASSWORD) {
+                errorBox.classList.add('hidden');
+                sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+                document.getElementById('login-password').value = '';
+                checkAuthStatus();
+                showToast(`Selamat datang kembali, ${VALID_USERNAME}! ✨`);
+            } else {
+                errorText.textContent = 'Username atau kata sandi salah. Coba periksa kembali ya!';
+                errorBox.classList.remove('hidden');
+                loginCard.classList.remove('animate-shake');
+                void loginCard.offsetWidth; // trigger reflow
+                loginCard.classList.add('animate-shake');
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('login-password');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                passInput.type = 'password';
+                eyeIcon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function lockApplication() {
+            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-error-box').classList.add('hidden');
+            checkAuthStatus();
+            showToast('Aplikasi telah dikunci 🔒');
+        }
+
+        function formatDateIndo(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // --- STORAGE ---
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE));
+                    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                }
+                return JSON.parse(raw);
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                refreshAllStats();
+            } catch (e) {
+                showToast('Penyimpanan penuh! Coba gunakan gambar berukuran lebih kecil.');
+            }
+        }
+
+        // --- THEME MANAGEMENT ---
+        function setTheme(themeName) {
+            state.theme = themeName;
+            document.documentElement.setAttribute('data-theme', themeName);
+            saveState();
+        }
+
+        // --- NAVIGATION ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('btn-primary', 'shadow-sm');
+                btn.classList.add('text-muted');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            activeNav.classList.remove('text-muted');
+            activeNav.classList.add('btn-primary', 'shadow-sm');
+            lucide.createIcons();
+        }
+
+        // --- DASHBOARD & CHECK-IN ---
+        function initHeaderGreeting() {
+            const hour = new Date().getHours();
+            let salutation = 'Halo';
+            let emoji = '✨';
+            if (hour >= 4 && hour < 11) { salutation = 'Selamat Pagi'; emoji = '🌅'; }
+            else if (hour >= 11 && hour < 15) { salutation = 'Selamat Siang'; emoji = '☀️'; }
+            else if (hour >= 15 && hour < 18) { salutation = 'Selamat Sore'; emoji = '🌤️'; }
+            else { salutation = 'Selamat Malam'; emoji = '🌙'; }
+
+            const dateLabel = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            document.getElementById('greeting-salutation').textContent = salutation;
+            document.getElementById('greeting-emoji').textContent = emoji;
+            document.getElementById('today-date-label').textContent = dateLabel;
+            document.getElementById('dash-name').textContent = state.profile.name || 'Aku';
+            document.getElementById('dash-quote').textContent = `"${state.profile.motto || MOTIVATION_QUOTES[state.quoteIndex]}"`;
+        }
+
+        function cycleMotivationQuote() {
+            state.quoteIndex = (state.quoteIndex + 1) % MOTIVATION_QUOTES.length;
+            state.profile.motto = MOTIVATION_QUOTES[state.quoteIndex];
+            document.getElementById('dash-quote').textContent = `"${state.profile.motto}"`;
+            saveState();
+        }
+
+        function selectMood(mood, emoji) {
+            selectedMoodTemp = { mood, emoji };
+            document.querySelectorAll('.mood-choice').forEach(btn => {
+                if (btn.dataset.mood === mood) {
+                    btn.classList.add('ring-2', 'ring-[var(--accent-primary)]', 'bg-accent-soft');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-[var(--accent-primary)]', 'bg-accent-soft');
+                }
+            });
+        }
+
+        function saveDailyCheckin(e) {
+            e.preventDefault();
+            if (!selectedMoodTemp) {
+                showToast('Pilih salah satu ikon suasana hatimu dulu ya 😊');
+                return;
+            }
+            const today = getTodayDateStr();
+            const note = document.getElementById('checkin-note-input').value.trim();
+
+            const existingIdx = state.moodLogs.findIndex(m => m.date === today);
+            const entry = {
+                date: today,
+                mood: selectedMoodTemp.mood,
+                emoji: selectedMoodTemp.emoji,
+                note: note || `Merasa ${selectedMoodTemp.mood.toLowerCase()} hari ini.`
+            };
+
+            if (existingIdx !== -1) state.moodLogs[existingIdx] = entry;
+            else state.moodLogs.push(entry);
+
+            document.getElementById('checkin-note-input').value = '';
+            saveState();
+            renderMoodHistory();
+            showToast('Check-in perasaan hari ini tersimpan! 💛');
+        }
+
+        function renderMoodHistory() {
+            const today = getTodayDateStr();
+            const todayLog = state.moodLogs.find(m => m.date === today);
+            const badge = document.getElementById('checkin-status-badge');
+
+            if (todayLog) {
+                badge.textContent = `Hari ini: ${todayLog.emoji} ${todayLog.mood}`;
+                selectMood(todayLog.mood, todayLog.emoji);
+                document.getElementById('latest-mood-caption').textContent = `"${todayLog.note}"`;
+            } else {
+                badge.textContent = 'Belum Check-in';
+            }
+
+            const grid = document.getElementById('weekly-mood-grid');
+            const daysHtml = [];
+            const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+            for (let i = -6; i <= 0; i++) {
+                const dateStr = getOffsetDateStr(i);
+                const log = state.moodLogs.find(m => m.date === dateStr);
+                const dObj = new Date(dateStr + 'T00:00:00');
+                const dayLabel = i === 0 ? 'Hari ini' : dayNames[dObj.getDay()];
+
+                daysHtml.push(`
+                    <div class="subtle-box rounded-2xl p-2 flex flex-col items-center justify-center text-center ${i === 0 ? 'border-[var(--accent-primary)]' : ''}" title="${log ? log.mood + ': ' + log.note : 'Belum ada catatan'}">
+                        <span class="text-[10px] font-bold text-muted mb-1">${dayLabel}</span>
+                        <span class="text-xl">${log ? log.emoji : '·'}</span>
+                    </div>
+                `);
+            }
+            grid.innerHTML = daysHtml.join('');
+        }
+
+        function calculateCheckinStreak() {
+            if (!state.moodLogs.length) return 0;
+            const datesSet = new Set(state.moodLogs.map(m => m.date));
+            let streak = 0;
+            let offset = datesSet.has(getTodayDateStr()) ? 0 : -1;
+
+            while (datesSet.has(getOffsetDateStr(offset))) {
+                streak++;
+                offset--;
+            }
+            return streak;
+        }
+
+        function calculateOverallGoalProgress() {
+            if (!state.goals.length) return 0;
+            let totalProgress = 0;
+            state.goals.forEach(g => {
+                if (!g.milestones || g.milestones.length === 0) {
+                    totalProgress += g.completed ? 100 : 0;
+                } else {
+                    const doneCount = g.milestones.filter(m => m.done).length;
+                    totalProgress += (doneCount / g.milestones.length) * 100;
+                }
+            });
+            return Math.round(totalProgress / state.goals.length);
+        }
+
+        function refreshAllStats() {
+            const streak = calculateCheckinStreak();
+            const goalPct = calculateOverallGoalProgress();
+
+            document.getElementById('stat-streak').textContent = `${streak} Hari`;
+            document.getElementById('stat-goal-pct').textContent = `${goalPct}%`;
+            document.getElementById('goals-overall-pct').textContent = `${goalPct}%`;
+            document.getElementById('stat-joy-count').textContent = state.joys.length;
+            document.getElementById('stat-gratitude-count').textContent = state.gratitudes.length;
+            document.getElementById('dash-name').textContent = state.profile.name || 'Aku';
+        }
+
+        // --- TAB 2: TENTANG AKU ---
+        function renderProfile() {
+            const p = state.profile;
+            const avatarEl = document.getElementById('profile-avatar-display');
+            if (p.customPhoto) {
+                avatarEl.innerHTML = `<img src="${p.customPhoto}" alt="Foto Profil" class="w-full h-full object-cover">`;
+            } else {
+                avatarEl.textContent = p.emojiAvatar || '🌱';
+            }
+
+            document.getElementById('profile-name-display').textContent = p.name || 'Aku';
+            document.getElementById('profile-mbti-display').textContent = p.mbti || 'Diriku';
+            document.getElementById('profile-bio-display').textContent = p.bio || '';
+
+            // Core Values
+            const valuesEl = document.getElementById('core-values-list');
+            valuesEl.innerHTML = (p.coreValues || []).map((val, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-soft text-accent text-xs font-semibold">
+                    <span>✦ ${escapeHTML(val)}</span>
+                    <button onclick="removeCoreValue(${idx})" class="hover:opacity-60 ml-0.5" title="Hapus">×</button>
+                </span>
+            `).join('');
+
+            // Favorites & Boundaries
+            renderSimpleList('favorites', p.favorites || []);
+            renderSimpleList('boundaries', p.boundaries || []);
+        }
+
+        function toggleEditProfile() {
+            const viewEl = document.getElementById('profile-view');
+            const formEl = document.getElementById('profile-form');
+            const labelEl = document.getElementById('btn-edit-profile-label');
+            const isEditing = !formEl.classList.contains('hidden');
+
+            if (isEditing) {
+                formEl.classList.add('hidden');
+                viewEl.classList.remove('hidden');
+                labelEl.textContent = 'Edit About My Self';
+            } else {
+                const p = state.profile;
+                document.getElementById('edit-name').value = p.name || '';
+                document.getElementById('edit-mbti').value = p.mbti || '';
+                document.getElementById('edit-emoji-avatar').value = p.emojiAvatar || '🌱';
+                document.getElementById('edit-bio').value = p.bio || '';
+                document.getElementById('edit-motto').value = p.motto || '';
+
+                viewEl.classList.add('hidden');
+                formEl.classList.remove('hidden');
+                labelEl.textContent = 'Tutup Edit';
+            }
+        }
+
+        function handleProfilePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            compressImageToBase64(file, 300, (base64) => {
+                state.profile.customPhoto = base64;
+                saveState();
+                renderProfile();
+                showToast('Foto profil berhasil diunggah!');
+            });
+        }
+
+        function clearCustomPhoto() {
+            state.profile.customPhoto = '';
+            document.getElementById('edit-photo-upload').value = '';
+            saveState();
+            renderProfile();
+            showToast('Foto direset ke ikon emoji.');
+        }
+
+        function saveProfileChanges(e) {
+            e.preventDefault();
+            state.profile.name = document.getElementById('edit-name').value.trim() || 'Aku';
+            state.profile.mbti = document.getElementById('edit-mbti').value.trim();
+            state.profile.emojiAvatar = document.getElementById('edit-emoji-avatar').value;
+            state.profile.bio = document.getElementById('edit-bio').value.trim();
+            state.profile.motto = document.getElementById('edit-motto').value.trim();
+
+            saveState();
+            initHeaderGreeting();
+            renderProfile();
+            toggleEditProfile();
+            showToast('Identitas dirimu berhasil diperbarui! ✨');
+        }
+
+        function addCoreValue(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-value-input');
+            const val = input.value.trim();
+            if (!val) return;
+            state.profile.coreValues.push(val);
+            input.value = '';
+            saveState();
+            renderProfile();
+        }
+
+        function removeCoreValue(idx) {
+            state.profile.coreValues.splice(idx, 1);
+            saveState();
+            renderProfile();
+        }
+
+        function renderSimpleList(key, items) {
+            const ul = document.getElementById(`list-${key}`);
+            if (!items.length) {
+                ul.innerHTML = `<li class="text-xs text-muted italic py-2">Belum ada catatan ditambahkan.</li>`;
+                return;
+            }
+            ul.innerHTML = items.map((item, idx) => `
+                <li class="subtle-box rounded-xl px-3.5 py-2.5 text-xs sm:text-sm flex items-center justify-between gap-2">
+                    <span>${escapeHTML(item)}</span>
+                    <button onclick="removeListItem('${key}', ${idx})" class="text-muted hover:text-red-500 text-xs px-1.5">✕</button>
+                </li>
+            `).join('');
+        }
+
+        function addListItem(e, key) {
+            e.preventDefault();
+            const input = document.getElementById(`input-${key}`);
+            const val = input.value.trim();
+            if (!val) return;
+            state.profile[key].unshift(val);
+            input.value = '';
+            saveState();
+            renderProfile();
+        }
+
+        function removeListItem(key, idx) {
+            state.profile[key].splice(idx, 1);
+            saveState();
+            renderProfile();
+        }
+
+        // --- TIME CAPSULES ---
+        function createTimeCapsule(e) {
+            e.preventDefault();
+            const title = document.getElementById('capsule-title').value.trim();
+            const unlockDate = document.getElementById('capsule-date').value;
+            const message = document.getElementById('capsule-message').value.trim();
+            if (!title || !unlockDate || !message) return;
+
+            state.capsules.unshift({
+                id: 'cap_' + Date.now(),
+                title,
+                unlockDate,
+                message,
+                forceOpened: false
+            });
+
+            e.target.reset();
+            saveState();
+            renderCapsules();
+            showToast('Kapsul waktu berhasil disegel! ⏳');
+        }
+
+        function renderCapsules() {
+            const container = document.getElementById('capsules-grid');
+            const today = getTodayDateStr();
+
+            if (!state.capsules.length) {
+                container.innerHTML = `<div class="col-span-full text-center text-xs text-muted py-6">Belum ada kapsul waktu tersimpan.</div>`;
+                return;
+            }
+
+            container.innerHTML = state.capsules.map(cap => {
+                const isUnlocked = cap.forceOpened || cap.unlockDate <= today;
+                return `
+                    <div class="subtle-box rounded-2xl p-5 flex flex-col justify-between gap-3 relative">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isUnlocked ? 'bg-accent-soft text-accent' : 'bg-black/10 text-muted'}">
+                                    ${isUnlocked ? '🔓 Terbuka' : '🔒 Terkunci hingga ' + formatDateIndo(cap.unlockDate)}
+                                </span>
+                                <button onclick="deleteCapsule('${cap.id}')" class="text-xs text-muted hover:text-red-500">Hapus</button>
+                            </div>
+                            <h4 class="font-bold text-sm sm:text-base">${escapeHTML(cap.title)}</h4>
+                            ${isUnlocked
+                                ? `<p class="mt-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line font-serif-editorial italic">"${escapeHTML(cap.message)}"</p>`
+                                : `<p class="mt-2.5 text-xs text-muted italic">Pesan ini masih tersegel rapat menunggu waktu yang tepat untuk dibaca...</p>`
+                            }
+                        </div>
+                        ${!isUnlocked ? `
+                            <button onclick="requestUnlockCapsule('${cap.id}')" class="mt-2 self-start text-xs font-semibold text-accent hover:underline">
+                                Buka Lebih Awal
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function requestUnlockCapsule(id) {
+            showConfirmModal(
+                'Buka Kapsul Waktu Lebih Awal?',
+                'Tanggal buka kapsul ini belum tiba. Yakin ingin membuka dan membaca pesannya sekarang?',
+                () => {
+                    const cap = state.capsules.find(c => c.id === id);
+                    if (cap) {
+                        cap.forceOpened = true;
+                        saveState();
+                        renderCapsules();
+                        triggerConfetti(0.5);
+                    }
+                }
+            );
+        }
+
+        function deleteCapsule(id) {
+            state.capsules = state.capsules.filter(c => c.id !== id);
+            saveState();
+            renderCapsules();
+        }
+
+        // --- TAB 3: GOALS & MILESTONES & VISION BOARD ---
+        function addGoal(e) {
+            e.preventDefault();
+            const title = document.getElementById('goal-title').value.trim();
+            const category = document.getElementById('goal-category').value;
+            const priority = document.getElementById('goal-priority').value;
+            const deadline = document.getElementById('goal-deadline').value;
+            if (!title) return;
+
+            state.goals.unshift({
+                id: 'goal_' + Date.now(),
+                title,
+                category,
+                priority,
+                deadline,
+                completed: false,
+                milestones: []
+            });
+
+            e.target.reset();
+            saveState();
+            renderGoals();
+            showToast('ShaneyWish baru berhasil ditambahkan! ✨');
+        }
+
+        function setGoalStatusFilter(status) {
+            goalStatusFilter = status;
+            document.querySelectorAll('.goal-status-btn').forEach(btn => {
+                if (btn.textContent.includes(status)) {
+                    btn.classList.add('btn-primary');
+                    btn.classList.remove('subtle-box', 'text-muted');
+                } else {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('subtle-box', 'text-muted');
+                }
+            });
+            renderGoals();
+        }
+
+        function getGoalProgress(goal) {
+            if (!goal.milestones || goal.milestones.length === 0) {
+                return goal.completed ? 100 : 0;
+            }
+            const done = goal.milestones.filter(m => m.done).length;
+            return Math.round((done / goal.milestones.length) * 100);
+        }
+
+        function renderGoals() {
+            const container = document.getElementById('goals-container');
+            const catFilter = document.getElementById('goal-cat-filter').value;
+
+            const filtered = state.goals.filter(g => {
+                const pct = getGoalProgress(g);
+                const isDone = pct === 100;
+                if (goalStatusFilter === 'Berjalan' && isDone) return false;
+                if (goalStatusFilter === 'Tercapai' && !isDone) return false;
+                if (catFilter !== 'Semua' && g.category !== catFilter) return false;
+                return true;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `
+                    <div class="glass-card rounded-3xl p-8 text-center">
+                        <div class="text-3xl mb-2">🌱</div>
+                        <p class="text-sm font-semibold">Belum ada ShaneyWish pada filter ini.</p>
+                        <p class="text-xs text-muted mt-1">Tambahkan ShaneyWish baru atau ubah filter di atas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(goal => {
+                const pct = getGoalProgress(goal);
+                const isDone = pct === 100;
+
+                return `
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 transition-all ${isDone ? 'border-[var(--accent-primary)]' : ''}">
+                        <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-[11px] font-bold">${escapeHTML(goal.category)}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full subtle-box text-[11px] font-semibold">Prioritas: ${escapeHTML(goal.priority)}</span>
+                                    ${goal.deadline ? `<span class="text-[11px] text-muted">📅 ${formatDateIndo(goal.deadline)}</span>` : ''}
+                                </div>
+                                <h3 class="font-bold text-base sm:text-lg ${isDone ? 'line-through opacity-70' : ''}">${escapeHTML(goal.title)}</h3>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-extrabold text-accent">${pct}%</span>
+                                ${(!goal.milestones || goal.milestones.length === 0) ? `
+                                    <button onclick="toggleGoalDirect('${goal.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${isDone ? 'btn-primary' : 'subtle-box'}">
+                                        ${isDone ? '✓ Tercapai' : 'Tandai Selesai'}
+                                    </button>
+                                ` : ''}
+                                <button onclick="deleteGoal('${goal.id}')" class="p-2 rounded-xl subtle-box text-xs hover:text-red-500" title="Hapus target">✕</button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full h-2.5 subtle-box rounded-full overflow-hidden mb-4">
+                            <div class="h-full btn-primary rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+
+                        <!-- Milestones Sub-checklist -->
+                        <div class="space-y-2">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-muted">Langkah Kecil / Milestone</div>
+                            <div class="space-y-1.5">
+                                ${(goal.milestones || []).map(m => `
+                                    <div class="flex items-center justify-between gap-2 subtle-box rounded-xl px-3 py-2">
+                                        <label class="flex items-center gap-2.5 cursor-pointer flex-1 text-xs sm:text-sm">
+                                            <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMilestone('${goal.id}', '${m.id}')" class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer">
+                                            <span class="${m.done ? 'line-through text-muted' : ''}">${escapeHTML(m.text)}</span>
+                                        </label>
+                                        <button onclick="deleteMilestone('${goal.id}', '${m.id}')" class="text-xs text-muted hover:text-red-500 px-1">×</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <!-- Add Milestone Input -->
+                            <form onsubmit="addMilestone(event, '${goal.id}')" class="flex gap-2 pt-1">
+                                <input type="text" id="ms-input-${goal.id}" placeholder="+ Tambah langkah kecil..." class="flex-1 px-3.5 py-2 rounded-xl theme-input text-xs">
+                                <button type="submit" class="px-3.5 py-2 rounded-xl subtle-box text-xs font-semibold hover:opacity-80">Tambah</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addMilestone(e, goalId) {
+            e.preventDefault();
+            const input = document.getElementById(`ms-input-${goalId}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const goal = state.goals.find(g => g.id === goalId);
+            if (!goal) return;
+            if (!goal.milestones) goal.milestones = [];
+            goal.milestones.push({ id: 'ms_' + Date.now(), text, done: false });
+            goal.completed = false;
+
+            saveState();
+            renderGoals();
+        }
+
+        function toggleMilestone(goalId, msId) {
+            const goal = state.goals.find(g => g.id === goalId);
+            if (!goal) return;
+            const ms = goal.milestones.find(m => m.id === msId);
+            if (!ms) return;
+
+            ms.done = !ms.done;
+            const pct = getGoalProgress(goal);
+            goal.completed = pct === 100;
+
+            saveState();
+            renderGoals();
+            if (pct === 100) {
+                triggerConfetti(0.8);
+                showToast('Luar biasa! Seluruh langkah ShaneyWish ini tercapai! 🎉');
+            }
+        }
+
+        function toggleGoalDirect(goalId) {
+            const goal = state.goals.find(g => g.id === goalId);
+            if (!goal) return;
+            goal.completed = !goal.completed;
+            saveState();
+            renderGoals();
+            if (goal.completed) {
+                triggerConfetti(0.8);
+                showToast('Selamat! Satu ShaneyWish tercapai! 🎉');
+            }
+        }
+
+        function toggleGoalDirect(goalId) {
+            const goal = state.goals.find(g => g.id === goalId);
+            if (!goal) return;
+            goal.completed = !goal.completed;
+            saveState();
+            renderGoals();
+            if (goal.completed) {
+                triggerConfetti(0.8);
+                showToast('Selamat! Satu impian tercapai! 🎉');
+            }
+        }
+
+        function deleteMilestone(goalId, msId) {
+            const goal = state.goals.find(g => g.id === goalId);
+            if (!goal) return;
+            goal.milestones = goal.milestones.filter(m => m.id !== msId);
+            saveState();
+            renderGoals();
+        }
+
+        function deleteGoal(goalId) {
+            state.goals = state.goals.filter(g => g.id !== goalId);
+            saveState();
+            renderGoals();
+            showToast('ShaneyWish dihapus.');
+        }
+
+        // --- VISION BOARD ---
+        function addVisionItem(e) {
+            e.preventDefault();
+            const title = document.getElementById('vision-title').value.trim();
+            const urlInput = document.getElementById('vision-url').value.trim();
+            const fileInput = document.getElementById('vision-file');
+
+            if (!title) return;
+
+            if (fileInput.files && fileInput.files[0]) {
+                compressImageToBase64(fileInput.files[0], 600, (base64) => {
+                    state.visionBoard.unshift({ id: 'vis_' + Date.now(), title, image: base64 });
+                    e.target.reset();
+                    saveState();
+                    renderVisionBoard();
+                    showToast('Gambar impian terpasang di Vision Board! ✨');
+                });
+            } else {
+                const fallbackImg = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80';
+                state.visionBoard.unshift({
+                    id: 'vis_' + Date.now(),
+                    title,
+                    image: urlInput || fallbackImg
+                });
+                e.target.reset();
+                saveState();
+                renderVisionBoard();
+                showToast('Impian baru terpasang di Vision Board! ✨');
+            }
+        }
+
+        function renderVisionBoard() {
+            const grid = document.getElementById('vision-board-grid');
+            if (!state.visionBoard.length) {
+                grid.innerHTML = `<div class="col-span-full text-center text-xs text-muted py-6">Belum ada gambar di Vision Board.</div>`;
+                return;
+            }
+
+            grid.innerHTML = state.visionBoard.map(v => `
+                <div class="group relative rounded-2xl overflow-hidden subtle-box aspect-[4/3]">
+                    <img src="${v.image}" alt="${escapeHTML(v.title)}" onerror="this.src='https://placehold.co/600x450/4A7C66/FFFFFF?text=Impianku'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-4">
+                        <div class="flex items-end justify-between gap-2">
+                            <p class="text-white font-semibold text-xs sm:text-sm leading-snug">${escapeHTML(v.title)}</p>
+                            <button onclick="deleteVisionItem('${v.id}')" class="w-7 h-7 rounded-full bg-black/50 text-white text-xs flex items-center justify-center hover:bg-red-500 shrink-0" title="Hapus">✕</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteVisionItem(id) {
+            state.visionBoard = state.visionBoard.filter(v => v.id !== id);
+            saveState();
+            renderVisionBoard();
+        }
+
+        // --- TAB 4: BIKIN SENANG & GRATITUDE JAR ---
+        function addJoyItem(e) {
+            e.preventDefault();
+            const emoji = document.getElementById('joy-emoji').value;
+            const title = document.getElementById('joy-title').value.trim();
+            const category = document.getElementById('joy-cat').value;
+            if (!title) return;
+
+            state.joys.unshift({ id: 'joy_' + Date.now(), emoji, title, category });
+            document.getElementById('joy-title').value = '';
+            saveState();
+            renderJoys();
+            showToast('Ditambahkan ke koleksi kebahagiaan! 💛');
+        }
+
+        function setJoyFilter(cat) {
+            joyCategoryFilter = cat;
+            document.querySelectorAll('.joy-cat-btn').forEach(btn => {
+                if (btn.textContent === cat) {
+                    btn.classList.add('btn-primary');
+                    btn.classList.remove('subtle-box', 'text-muted');
+                } else {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('subtle-box', 'text-muted');
+                }
+            });
+            renderJoys();
+        }
+
+        function renderJoys() {
+            const list = document.getElementById('joys-list');
+            const filtered = joyCategoryFilter === 'Semua'
+                ? state.joys
+                : state.joys.filter(j => j.category === joyCategoryFilter);
+
+            if (!filtered.length) {
+                list.innerHTML = `<div class="text-center text-xs text-muted py-6">Belum ada item di kategori ini.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(j => `
+                <div class="subtle-box rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-10 h-10 rounded-xl bg-accent-soft flex items-center justify-center text-xl shrink-0">${j.emoji}</span>
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-semibold truncate">${escapeHTML(j.title)}</p>
+                            <span class="text-[11px] text-muted">${escapeHTML(j.category)}</span>
+                        </div>
+                    </div>
+                    <button onclick="deleteJoyItem('${j.id}')" class="text-xs text-muted hover:text-red-500 px-2">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteJoyItem(id) {
+            state.joys = state.joys.filter(j => j.id !== id);
+            saveState();
+            renderJoys();
+        }
+
+        function spinMoodBooster() {
+            if (!state.joys.length) {
+                showToast('Tambahkan minimal 1 hal yang bikin senang dulu ya!');
+                return;
+            }
+            const box = document.getElementById('roulette-box');
+            const emojiEl = document.getElementById('roulette-emoji');
+            const catEl = document.getElementById('roulette-cat');
+            const titleEl = document.getElementById('roulette-title');
+
+            box.classList.remove('hidden');
+            box.classList.add('spinning-card');
+
+            let ticks = 0;
+            const interval = setInterval(() => {
+                const rand = state.joys[Math.floor(Math.random() * state.joys.length)];
+                emojiEl.textContent = rand.emoji;
+                catEl.textContent = rand.category;
+                titleEl.textContent = rand.title;
+                ticks++;
+                if (ticks >= 10) {
+                    clearInterval(interval);
+                    box.classList.remove('spinning-card');
+                    triggerConfetti(0.5);
+                }
+            }, 65);
+        }
+
+        // --- GRATITUDE JAR ---
+        function addGratitude(e) {
+            e.preventDefault();
+            const input = document.getElementById('gratitude-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            state.gratitudes.unshift({
+                id: 'grat_' + Date.now(),
+                date: getTodayDateStr(),
+                text
+            });
+
+            input.value = '';
+            saveState();
+            renderGratitudes();
+            showToast('Catatan syukur tersimpan di dalam toples! 🫙✨');
+        }
+
+        function renderGratitudes() {
+            const list = document.getElementById('gratitude-list');
+            if (!state.gratitudes.length) {
+                list.innerHTML = `<div class="text-center text-xs text-muted py-6">Toples syukurmu masih kosong. Mulai isi hari ini!</div>`;
+                return;
+            }
+
+            list.innerHTML = state.gratitudes.map(g => `
+                <div class="subtle-box rounded-2xl p-3.5 relative group">
+                    <div class="flex items-center justify-between text-[10px] font-bold text-accent mb-1">
+                        <span>📅 ${formatDateIndo(g.date)}</span>
+                        <button onclick="deleteGratitude('${g.id}')" class="text-muted hover:text-red-500">✕</button>
+                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed font-serif-editorial italic">"${escapeHTML(g.text)}"</p>
+                </div>
+            `).join('');
+        }
+
+        function deleteGratitude(id) {
+            state.gratitudes = state.gratitudes.filter(g => g.id !== id);
+            saveState();
+            renderGratitudes();
+        }
+
+        // --- BACKUP & RESTORE (JSON) ---
+        function toggleBackupModal() {
+            const modal = document.getElementById('backup-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function exportDataJSON() {
+            const dataStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ruang-diriku-backup-${getTodayDateStr()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File cadangan berhasil diunduh! 💾');
+        }
+
+        function importDataJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const imported = JSON.parse(evt.target.result);
+                    if (!imported.profile || !Array.isArray(imported.goals)) {
+                        throw new Error('Format file tidak valid');
+                    }
+                    state = imported;
+                    saveState();
+                    initAll();
+                    toggleBackupModal();
+                    showToast('Data berhasil dipulihkan! 🎉');
+                } catch (err) {
+                    showToast('Gagal memulihkan: File JSON tidak sesuai format.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function requestResetAllData() {
+            showConfirmModal(
+                'Reset Seluruh Data?',
+                'Semua perubahan pribadimu akan dikembalikan ke data contoh awal. Pastikan kamu sudah mengunduh cadangan jika diperlukan.',
+                () => {
+                    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                    saveState();
+                    initAll();
+                    toggleBackupModal();
+                    showToast('Aplikasi dikembalikan ke pengaturan awal.');
+                }
+            );
+        }
+
+        // --- IMAGE COMPRESSION HELPER (For LocalStorage safety) ---
+        function compressImageToBase64(file, maxWidth, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxWidth) {
+                        h = Math.round((h * maxWidth) / w);
+                        w = maxWidth;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.78));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- CUSTOM CONFIRM MODAL & TOAST & CONFETTI ---
+        function showConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            okBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'glass-card rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<span class="text-accent">✦</span><span>${escapeHTML(msg)}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function triggerConfetti(scale = 0.7) {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: Math.floor(65 * scale),
+                    spread: 65,
+                    origin: { y: 0.7 }
+                });
+            }
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // --- INITIALIZE APPLICATION ---
+        function initAll() {
+            document.documentElement.setAttribute('data-theme', state.theme || 'sage');
+            checkAuthStatus();
+            initHeaderGreeting();
+            refreshAllStats();
+            renderMoodHistory();
+            renderProfile();
+            renderCapsules();
+            renderGoals();
+            renderVisionBoard();
+            renderJoys();
+            renderGratitudes();
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', initAll);
+    </script>
+</body>
+</html>
